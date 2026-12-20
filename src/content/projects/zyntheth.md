@@ -3,7 +3,7 @@ title: "Zyntheth"
 category: hardware
 repo: https://github.com/sperly/Zyntheth
 featured: true
-order: 8
+order: 9
 image: ../../assets/projects/zyntheth.png
 imageAlt: "Block diagram of the Zyntheth's boards and buses"
 tags: ["Teensy 4.1", "FM synthesis", "MIDI", "KiCad"]

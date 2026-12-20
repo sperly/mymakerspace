@@ -3,7 +3,7 @@ title: "Glance"
 category: desktop
 repo: https://github.com/sperly/glance
 featured: true
-order: 9
+order: 10
 image: ../../assets/projects/glance-screenshot.png
 imageAlt: "Glance with a folder tree, a Markdown file in the editor and its rendered preview"
 thumbFit: cover

@@ -13,11 +13,7 @@ links:
     url: https://github.com/Microlind-Developers/microlind-hw
   - label: "Software"
     url: https://github.com/Microlind-Developers/microlind-sw
-  - label: "Simulator"
-    url: https://github.com/Microlind-Developers/microlind-sim
 gallery:
-  - src: ../../assets/projects/microlind-sim.png
-    alt: "The µLind simulator's debugger GUI"
   - src: ../../assets/projects/microlind-audio.png
     alt: "The audio expansion card"
 ---
@@ -51,8 +47,7 @@ easy to try different solutions.
 
 The [software repo](https://github.com/Microlind-Developers/microlind-sw) holds the BIOS, a port
 of Wozmon, the MLFS file system and MLOS, a small operating system that gives C programs stable
-system calls. The [simulator](https://github.com/Microlind-Developers/microlind-sim) is a C++
-6309/6809 emulator with the real memory mapper, serial, interrupt controller and CompactFlash
-devices, and a Dear ImGui debugger. It even parses the PLD decode logic from the hardware design.
+system calls. There is also a [simulator](/projects/microlind-sim/) with a full debugger, so software can be
+written and tested before the hardware is on the bench.
 
 µLind is developed together with the Microlind-Developers group on GitHub.

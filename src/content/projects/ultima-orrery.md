@@ -3,7 +3,7 @@ title: "Ultima Orrery"
 category: desktop
 repo: https://github.com/sperly/ultima-orrery
 featured: true
-order: 4
+order: 5
 image: ../../assets/projects/orrery-moon.jpg
 imageAlt: "The solar system seen from the Moon: the planets trace loops on loops around it"
 thumbFit: cover

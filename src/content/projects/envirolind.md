@@ -3,7 +3,7 @@ title: "EnviroLind"
 category: hardware
 repo: https://github.com/sperly/EnviroLind
 featured: true
-order: 7
+order: 8
 image: ../../assets/projects/envirolind.png
 imageAlt: "Render of the round EnviroLind board from the front"
 tags: ["ESP32-C6", "KiCad", "Sensors", "Battery"]

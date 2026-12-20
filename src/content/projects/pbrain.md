@@ -3,7 +3,7 @@ title: "PocketBrain"
 category: hardware
 repo: https://github.com/sperly/pbrain
 featured: true
-order: 3
+order: 4
 image: ../../assets/projects/pbrain-front.png
 imageAlt: "Render of the PocketBrain enclosure from the front"
 tags: ["ESP32-S3", "ESP-IDF", "OpenAI Realtime", "PHP", "3D printed"]

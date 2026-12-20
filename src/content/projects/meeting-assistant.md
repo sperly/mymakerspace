@@ -3,7 +3,7 @@ title: "Meeting assistant"
 category: desktop
 repo: https://github.com/sperly/meeting-assistant
 featured: true
-order: 6
+order: 7
 tags: ["Rust", "Linux", "ESP32", "Microsoft Graph", "BLE"]
 summary: "A USB or Bluetooth desk lamp that shows your Microsoft Teams status at a glance, with a hardware mute button."
 ---

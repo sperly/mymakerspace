@@ -3,7 +3,7 @@ title: "HV-Can-ESP-Lab"
 category: embedded
 repo: https://github.com/sperly/HV-Can-ESP-Lab
 featured: true
-order: 10
+order: 11
 tags: ["ESP32-C6", "ESP-IDF", "CAN bus", "Touch UI"]
 summary: "A pocket CAN bus lab on a tiny ESP32-C6 touch board."
 ---

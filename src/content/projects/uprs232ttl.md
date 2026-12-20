@@ -3,7 +3,7 @@ title: "uprs232ttl"
 category: hardware
 repo: https://github.com/sperly/uprs232ttl
 featured: true
-order: 11
+order: 12
 image: ../../assets/projects/uprs232ttl.png
 imageAlt: "Render of the uprs232ttl board in its case"
 tags: ["Commodore 64", "Retro", "PCB"]
