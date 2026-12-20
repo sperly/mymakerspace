@@ -40,10 +40,20 @@ jobs:
       # The FTP login lands one level above the web root, so upload into public/.
       # Protocol defaults to FTPS; set the repository variable FTP_PROTOCOL to "ftp" if the host
       # only supports plain FTP.
+      # Accept the server secret with or without ftp:// or ftps://, a trailing slash or stray
+      # whitespace, and pass on only the host name.
+      - name: Clean up server name
+        id: ftp
+        env:
+          RAW_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          host=$(printf '%s' "$RAW_SERVER" | tr -d '[:space:]' | sed -E 's#^[A-Za-z]+://##; s#[/:].*$##')
+          echo "::add-mask::$host"
+          echo "host=$host" >> "$GITHUB_OUTPUT"
       - name: Upload over FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.ftp.outputs.host }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
