@@ -9,6 +9,7 @@
   --muted: #8e8e94;
   --strong: #ffffff;
   --thumb-bg: #e9e9eb;
+  --grid: rgb(94 234 212 / 0.13);
   color-scheme: dark;
 }
 
@@ -21,6 +22,7 @@
   --muted: #6b6b72;
   --strong: #000000;
   --thumb-bg: #ffffff;
+  --grid: #e4e4e7;
   color-scheme: light;
 }
 
@@ -71,6 +73,17 @@ a:hover { text-decoration-color: var(--strong); }
 [data-theme="dark"] .icon-moon,
 [data-theme="light"] .icon-sun { display: none; }
 
+/* Faint blueprint grid behind the top of every page, fading out downwards. */
+body { position: relative; isolation: isolate; }
+body::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 560px; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+
 /* Hero */
 .hero { padding: 72px 0 40px; }
 .hero h1 {
@@ -112,7 +125,11 @@ a:hover { text-decoration-color: var(--strong); }
 .project:hover .thumb img { transform: scale(1.03); }
 .placeholder {
   position: absolute; inset: 0; display: grid; place-items: center;
-  background: var(--surface-2); color: var(--muted);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--surface-2);
+  color: var(--muted);
 }
 .cat-icon { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .project-text h3 { margin: 4px 0 6px; font-size: 22px; letter-spacing: -0.015em; font-weight: 650; }
