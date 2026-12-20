@@ -47,6 +47,10 @@ colours and fonts in `src/styles/global.css`.
 
 ## Deploy
 
-Every push to `main` builds the site and uploads `dist/` over FTPS. The workflow reads the
-repository secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`
-(Settings → Secrets and variables → Actions).
+Every push to `main` builds the site and uploads `dist/` into the `public/` folder on the server
+over FTPS. The workflow reads the repository secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`
+(Settings → Secrets and variables → Actions). If the host only supports plain FTP, add a repository
+variable `FTP_PROTOCOL` with the value `ftp`.
+
+The upload only sends changed files, and it does not delete anything on the server that the site
+doesn't contain, apart from files it uploaded itself earlier.
