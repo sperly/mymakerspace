@@ -16,11 +16,18 @@ const projects = defineCollection({
       title: z.string(),
       category: z.enum(Object.keys(categories) as [keyof typeof categories]),
       repo: z.string().url(),
+      // One or two sentences, shown in the list.
       summary: z.string(),
+      // Featured projects get a row with a thumbnail and their own page.
+      // The rest are one line in the Archive, linking straight to GitHub.
       featured: z.boolean().default(false),
       order: z.number().default(999),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      // How the image fills the list thumbnail: contain for renders on white, cover for screenshots.
+      thumbFit: z.enum(["contain", "cover"]).default("contain"),
+      gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
       tags: z.array(z.string()).default([]),
     }),
 });

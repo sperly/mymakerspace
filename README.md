@@ -21,18 +21,29 @@ in that folder shows up.
 title: "PocketBrain"
 category: hardware            # hardware | embedded | desktop | games
 repo: https://github.com/sperly/pbrain
-featured: true                # true = card in the grid, false = one line in the Archive
-order: 2                      # position among featured cards
-image: ../../assets/projects/pbrain-front.png   # optional, put images in src/assets/projects/
+featured: true                # true = row with thumbnail + its own page, false = one line in the Archive
+order: 3                      # position in the list
+image: ../../assets/projects/pbrain-front.png   # optional; put images in src/assets/projects/
+imageAlt: "Render of the PocketBrain enclosure"
+thumbFit: contain             # contain (renders on white) or cover (screenshots)
 tags: ["ESP32-S3", "ESP-IDF"]
-summary: "One or two sentences shown on the card."
+summary: "One or two sentences shown in the list and at the top of the page."
+links:                        # optional extra buttons on the project page
+  - label: "Simulator"
+    url: https://github.com/...
+gallery:                      # optional extra images under the write-up
+  - src: ../../assets/projects/pbrain-exploded.png
+    alt: "Exploded view"
 ---
 
-Optional extra paragraph shown under the summary on featured cards.
+The longer write-up, in Markdown. It becomes the page at /projects/<file name>/.
 ```
 
-Images are resized and converted to WebP at build time. Featured cards without an image get a
-styled placeholder.
+Images are resized and converted to WebP at build time. Projects without an image get a category
+icon in the list.
+
+The About page is `src/pages/about.md`. The site title and tagline are in `src/site.ts`, and
+colours and fonts in `src/styles/global.css`.
 
 ## Deploy
 
