@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../content.config';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => p.data.featured);
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<Base title={data.title} description={data.summary}>
+  <article class="writeup">
+    <a class="back" href="/">← All projects</a>
+    <header>
+      <p class="category">{categories[data.category]}</p>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+      <ul class="tags">
+        {data.tags.map((t) => <li>{t}</li>)}
+      </ul>
+      <div class="actions">
+        <a class="button" href={data.repo}>View on GitHub</a>
+        {data.links.map((l) => <a class="button ghost" href={l.url}>{l.label}</a>)}
+      </div>
+    </header>
+
+    {data.image && (
+      <figure class="hero-image">
+        <Image src={data.image} alt={data.imageAlt ?? data.title} width={1200} />
+      </figure>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {data.gallery.length > 0 && (
+      <section class="gallery" aria-label="More images">
+        {data.gallery.map((g) => (
+          <figure>
+            <Image src={g.src} alt={g.alt} width={800} loading="lazy" />
+            <figcaption>{g.alt}</figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+  </article>
+</Base>
