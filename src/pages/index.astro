@@ -1,0 +1,115 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { categories } from '../content.config';
+import '../styles/global.css';
+
+const all = await getCollection('projects');
+const featured = all
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const archive = all
+  .filter((p) => !p.data.featured)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const rendered = await Promise.all(
+  featured.map(async (p) => ({ p, Content: (await render(p)).Content })),
+);
+
+const siteTitle = 'My Makerspace';
+const tagline = 'Hardware, firmware and software built for fun.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{siteTitle}</title>
+    <meta name="description" content={tagline} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">mymakerspace.se</p>
+        <h1>{siteTitle}</h1>
+        <p class="lede">{tagline} Circuit boards, embedded gadgets, desktop tools and the odd game, all open source on GitHub.</p>
+        <a class="button" href="https://github.com/sperly">See everything on GitHub</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="filters" aria-label="Filter projects by category">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        {Object.entries(categories).map(([key, label]) => (
+          <button type="button" class="chip" data-filter={key} aria-pressed="false">{label}</button>
+        ))}
+      </nav>
+
+      <section aria-labelledby="featured-heading">
+        <h2 id="featured-heading" class="visually-hidden">Featured projects</h2>
+        <ul class="grid">
+          {rendered.map(({ p, Content }, i) => (
+            <li class="card" data-category={p.data.category}>
+              <div class="media">
+                {p.data.image ? (
+                  <Image src={p.data.image} alt={p.data.imageAlt ?? `${p.data.title}`} width={720} loading={i < 3 ? "eager" : "lazy"} />
+                ) : (
+                  <div class="placeholder" aria-hidden="true">{p.data.title}</div>
+                )}
+              </div>
+              <div class="body">
+                <p class="category">{categories[p.data.category]}</p>
+                <h3>{p.data.title}</h3>
+                <p>{p.data.summary}</p>
+                <div class="more"><Content /></div>
+                <ul class="tags">
+                  {p.data.tags.map((t) => <li>{t}</li>)}
+                </ul>
+                <a class="repo" href={p.data.repo}>View on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="empty" hidden>No featured projects in this category. Check the archive below.</p>
+      </section>
+
+      <section class="archive" aria-labelledby="archive-heading">
+        <h2 id="archive-heading">Archive</h2>
+        <ul>
+          {archive.map((p) => (
+            <li data-category={p.data.category}>
+              <a href={p.data.repo}>{p.data.title}</a>
+              <span class="desc">{p.data.summary}</span>
+              <span class="cat">{categories[p.data.category]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <p>Made by <a href="https://github.com/sperly">sperly</a>. Built with Astro.</p>
+    </footer>
+
+    <script>
+      const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+      const items = document.querySelectorAll<HTMLElement>('[data-category]');
+      const empty = document.querySelector<HTMLElement>('.empty');
+
+      function apply(filter: string) {
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+        let visibleCards = 0;
+        items.forEach((el) => {
+          const show = filter === 'all' || el.dataset.category === filter;
+          el.hidden = !show;
+          if (show && el.classList.contains('card')) visibleCards++;
+        });
+        if (empty) empty.hidden = visibleCards > 0;
+      }
+
+      chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter ?? 'all')));
+    </script>
+  </body>
+</html>
