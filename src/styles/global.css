@@ -65,7 +65,7 @@ a:hover { text-decoration-color: var(--strong); }
 
 .theme-toggle {
   display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
-  border: 1px solid var(--line); border-radius: 8px; background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
   color: var(--muted); cursor: pointer;
 }
 .theme-toggle:hover { color: var(--strong); border-color: var(--muted); }
@@ -98,7 +98,7 @@ body::before {
 .chip {
   font: inherit; font-size: 14px; font-weight: 500;
   padding: 6px 14px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
 }
 .chip:hover { color: var(--strong); border-color: var(--muted); }
 .chip[aria-pressed="true"] { background: var(--strong); border-color: var(--strong); color: var(--bg); }
