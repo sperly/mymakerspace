@@ -28,6 +28,17 @@ const projects = defineCollection({
       thumbFit: z.enum(["contain", "cover"]).default("contain"),
       gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+      // Bill of materials shown in a box on the project page.
+      parts: z
+        .array(
+          z.object({
+            name: z.string(),
+            role: z.string().optional(),
+            url: z.string().url().optional(),
+            note: z.string().optional(),
+          }),
+        )
+        .default([]),
       tags: z.array(z.string()).default([]),
     }),
 });

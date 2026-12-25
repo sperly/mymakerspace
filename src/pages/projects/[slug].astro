@@ -36,6 +36,23 @@ const { Content } = await render(project);
       </figure>
     )}
 
+    {data.parts.length > 0 && (
+      <aside class="parts" aria-labelledby="parts-heading">
+        <h2 id="parts-heading">Parts used</h2>
+        <ul>
+          {data.parts.map((part) => (
+            <li>
+              {part.role && <span class="part-role">{part.role}</span>}
+              <span class="part-name">
+                {part.url ? <a href={part.url}>{part.name}</a> : part.name}
+              </span>
+              {part.note && <span class="part-note">{part.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
     <div class="prose">
       <Content />
     </div>

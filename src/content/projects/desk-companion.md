@@ -9,6 +9,17 @@ imageAlt: "DeskCompanion's first page in the Midnight theme: flip clock, analogu
 thumbFit: cover
 tags: ["ESP32-P4", "ESP-IDF", "LVGL", "C"]
 summary: "An always-on desk dashboard on a wide 8.8\" touch screen, with glanceable widgets for mail, Spotify, weather, news, clocks and a calendar."
+parts:
+  - role: "Display"
+    name: "Waveshare 8.8\" DSI Touch-A, 480 × 1920"
+    url: https://www.waveshare.com/8.8-dsi-touch-a.htm
+  - role: "Board"
+    name: "Guition JC-ESP32P4-M3-DEV (ESP32-P4 with ESP32-C6)"
+    url: https://www.aliexpress.com/item/1005009494900916.html
+  - role: "Alternative"
+    name: "Waveshare ESP32-P4-Module-DEV-KIT"
+    url: https://docs.waveshare.com/ESP32-P4-Module-DEV-KIT
+    note: "Might work instead of the Guition board. Not tested."
 gallery:
   - src: ../../assets/projects/dc-aurora.png
     alt: "The Aurora theme"
