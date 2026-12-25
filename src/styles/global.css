@@ -193,6 +193,29 @@ body::before {
 .gallery figure { margin: 0; }
 figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
 
+/* Parts box on project pages */
+.parts {
+  margin: 0 0 36px; padding: 18px 22px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.parts h2 {
+  margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+}
+.parts ul { list-style: none; margin: 0; padding: 0; }
+.parts li {
+  display: grid; grid-template-columns: 110px 1fr; column-gap: 16px;
+  padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px;
+}
+.parts li:first-child { border-top: 0; }
+.part-role { color: var(--muted); }
+.part-name { grid-column: 2; }
+.part-note { grid-column: 2; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) {
+  .parts li { grid-template-columns: 1fr; }
+  .part-name, .part-note { grid-column: 1; }
+}
+
 .prose { font-size: 17px; }
 .prose h1 { margin-bottom: 20px; }
 .prose h2 { margin: 40px 0 10px; font-size: 22px; color: var(--strong); letter-spacing: -0.015em; }

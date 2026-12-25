@@ -31,6 +31,11 @@ summary: "One or two sentences shown in the list and at the top of the page."
 links:                        # optional extra buttons on the project page
   - label: "Simulator"
     url: https://github.com/...
+parts:                        # optional "Parts used" box on the project page
+  - role: "Display"
+    name: "Waveshare 8.8\" DSI Touch-A"
+    url: https://www.waveshare.com/8.8-dsi-touch-a.htm
+    note: "Optional extra line"
 gallery:                      # optional extra images under the write-up
   - src: ../../assets/projects/pbrain-exploded.png
     alt: "Exploded view"
